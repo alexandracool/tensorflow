@@ -1,0 +1,6 @@
+Name: tensorflow lite
+Description: tensorflow lite shared library
+Version: @PROJECT_VERSION@
+Requires:
+Libs: -L/usr/lib -ltensorflowlite_c
+Cflags: -I/usr/include
