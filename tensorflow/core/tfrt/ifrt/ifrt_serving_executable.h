@@ -67,6 +67,10 @@ limitations under the License.
 namespace tensorflow {
 namespace ifrt_serving {
 
+// Encodes the layout of `xla_input_shapes` in the module.
+absl::Status EncodeLayout(absl::Span<const xla::Shape> xla_input_shapes,
+                          mlir::ModuleOp module);
+
 class IfrtServingExecutable {
  public:
   static absl::StatusOr<std::unique_ptr<IfrtServingExecutable>> Create(
