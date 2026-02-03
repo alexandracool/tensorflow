@@ -1441,6 +1441,7 @@ cc_library(
     deps = [
         ":random",
         ":retrying_utils",
+        "@com_google_absl//absl/strings:string_view",
         "@xla//xla/tsl/platform:env",
         "@xla//xla/tsl/platform:errors",
         "@xla//xla/tsl/platform:status",

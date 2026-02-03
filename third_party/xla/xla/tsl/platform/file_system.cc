@@ -23,6 +23,7 @@ limitations under the License.
 #include <utility>
 #include <vector>
 
+#include "absl/strings/string_view.h"
 #include "xla/tsl/platform/status.h"
 
 #if defined(PLATFORM_POSIX) || defined(IS_MOBILE_PLATFORM) || \
@@ -62,10 +63,12 @@ bool FileSystem::Match(const std::string& filename,
         // defined(PLATFORM_GOOGLE)
 }
 
-std::string FileSystem::TranslateName(const std::string& name) const {
+std::string FileSystem::TranslateName(absl::string_view name) const {
   // If the name is empty, CleanPath returns "." which is incorrect and
   // we should return the empty path instead.
-  if (name.empty()) return name;
+  if (name.empty()) {
+    return std::string(name);
+  }
 
   // Otherwise, properly separate the URI components and clean the path one
   absl::string_view scheme, host, path;
