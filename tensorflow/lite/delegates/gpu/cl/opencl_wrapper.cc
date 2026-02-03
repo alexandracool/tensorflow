@@ -119,7 +119,7 @@ absl::Status LoadOpenCLOnce() {
   static const char* kClLibName =
       "/System/Library/Frameworks/OpenCL.framework/OpenCL";
 #else
-  static const char* kClLibName = "libOpenCL.so";
+  static const char* kClLibName = CL_LIB_NAME;
 #endif
 #ifdef __ANDROID__
   libopencl = AndroidDlopenSphalLibrary(kClLibName, RTLD_NOW | RTLD_LOCAL);
